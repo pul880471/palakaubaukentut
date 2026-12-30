@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-wall="breeze">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pul — Linux, Audio, USB HID &amp; Hardware</title>
+  <meta name="description" content="Personal portfolio of Pul, a Grade 10 TKJ student at SMK Kartika XX-1 Makassar. Auralis Hi-Res FLAC player, Peripheral Hub (USB HID), Arch Linux, Devuan 5 on begonia, H61 PC builds, and MikroTik.">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+  <script>
+    (function () {
+      var savedTheme = localStorage.getItem('pul-theme');
+      var savedWall = localStorage.getItem('pul-wall');
+      var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+      if (savedWall) {
+        document.documentElement.setAttribute('data-wall', savedWall);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Soft Desktop Wallpaper Backdrop -->
+  <div class="wallpaper" aria-hidden="true"></div>
+
+  <!-- Floating Top Plasma Panel -->
+  <header class="top-panel-wrap">
+    <div class="top-panel">
+      <div class="panel-left">
+        <button type="button" class="launcher-btn" id="open-launcher" title="Open launcher &amp; quick shell (Ctrl+K or `)" aria-label="Open launcher">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="5" height="5" rx="1.4"/>
+            <rect x="9.5" y="1.5" width="5" height="5" rx="1.4"/>
+            <rect x="1.5" y="9.5" width="5" height="5" rx="1.4"/>
+            <rect x="9.5" y="9.5" width="5" height="5" rx="1.4"/>
+          </svg>
+          <span>pul</span>
+        </button>
+      </div>
+
+      <nav class="workspace-strip" id="site-nav" aria-label="Workspaces">
+        <a href="#overview" class="ws-pill active"><span class="ws-num">1</span>Overview</a>
+        <a href="#projects" class="ws-pill"><span class="ws-num">2</span>Projects</a>
+        <a href="#rigs" class="ws-pill"><span class="ws-num">3</span>Rigs</a>
+        <a href="#skills" class="ws-pill"><span class="ws-num">4</span>Skills</a>
+        <a href="#garage" class="ws-pill"><span class="ws-num">5</span>Garage</a>
+        <a href="#contact" class="ws-pill"><span class="ws-num">6</span>Contact</a>
+      </nav>
+
+      <div class="panel-tray">
+        <button type="button" class="tray-btn" id="wall-toggle" title="Cycle wallpaper tint" aria-label="Cycle wallpaper tint">
+          <span class="wall-swatch" aria-hidden="true"></span>
+          <span id="wall-label" class="hide-sm">Breeze</span>
+        </button>
+        <button type="button" class="tray-btn" id="theme-toggle" title="Toggle light/dark mode" aria-label="Toggle color theme">
+          <span id="theme-label">Dark</span>
+        </button>
+        <button type="button" class="tray-btn hide-sm" id="open-shell-tray" title="Open shell (`)" aria-label="Open shell">
+          &gt;_
+        </button>
+        <span class="tray-clock" id="local-clock">--:-- WITA</span>
+        <button type="button" class="tray-btn menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Toggle workspace menu">
+          Menu
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile workspace menu">
+      <a href="#overview">1 &middot; Overview</a>
+      <a href="#projects">2 &middot; Projects</a>
+      <a href="#rigs">3 &middot; Rigs</a>
+      <a href="#skills">4 &middot; Skills</a>
+      <a href="#garage">5 &middot; Garage</a>
+      <a href="#contact">6 &middot; Contact</a>
+      <button type="button" class="drawer-shell-btn" id="open-shell-mobile">&gt;_ Open shell / launcher</button>
+    </div>
+  </header>
+
+  <main class="desktop-canvas">
+
+    <!-- Workspace 1: Overview -->
+    <section class="workspace" id="overview">
+      <div class="ws-bento-hero">
+        <article class="win win-focused hero-win">
+          <div class="win-bar">
+            <span class="win-title">
+              <span class="win-badge-dot" aria-hidden="true"></span>
+              About &middot; SMK Kartika XX-1 Makassar (Soon SMK PGRI 20 Jakarta or SMK TI Global Bali Denpasar)
+            </span>
+            <span class="win-meta">Grade 10 TKJ</span>
+          </div>
+          <div class="win-body hero-body">
+            <p class="hero-kicker">Makassar, Indonesia &middot; UTC+8 (WITA)</p>
+            <h1 class="hero-title">Pul &mdash; building Linux tools, USB drivers, and hardware rigs.</h1>
+            <p class="hero-lead">
+              Computer &amp; network engineering student who spent <strong>2.5 years daily-driving pure Arch Linux</strong>. Lately writing Rust &amp; C++ audio/USB HID software (<strong>Auralis</strong> and <strong>Peripheral Hub</strong>), running native <strong>Devuan 5</strong> on a Redmi Note 8 Pro, assembling H61 PCs, and tuning an old 1997 Suzuki Shogun 110.
+            </p>
+            <div class="hero-actions">
+              <a href="#projects" class="btn btn-accent">Explore projects</a>
+              <a href="#contact" class="btn btn-glass">Get in touch</a>
+              <button type="button" class="btn btn-ghost" id="open-krunner-hero">
+                Quick jump <kbd>Ctrl+K</kbd>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <aside class="win now-win" aria-label="System summary">
+          <div class="win-bar">
+            <span class="win-title">System Info</span>
+            <span class="status-chip"><span class="status-dot" aria-hidden="true"></span>Active</span>
+          </div>
+          <div class="win-body">
+            <dl class="sys-list">
+              <div><dt>Laptop</dt><dd>ThinkPad T14 Gen 1 (i5, 20 GB)</dd></div>
+              <div><dt>Phone</dt><dd>Samsung Galaxy A54 5G</dd></div>
+              <div><dt>Audio</dt><dd>FiiO JA11 &middot; Auralis v1.3.0</dd></div>
+              <div><dt>Mouse</dt><dd>Sades Ryunix Zero MX0</dd></div>
+              <div><dt>Lab</dt><dd>Devuan 5 (begonia) &middot; H61 PC</dd></div>
+              <div><dt>Goals</dt><dd>MTCNA (Grade 12) &middot; Vario 125</dd></div>
+            </dl>
+          </div>
+        </aside>
+      </div>
+
+      <!-- HyperOS-style Control Tiles -->
+      <div class="tile-grid" id="overview-tiles" aria-label="Highlights"></div>
+
+      <!-- Focus Areas Strip -->
+      <article class="win">
+        <div class="win-bar">
+          <span class="win-title">Focus Areas</span>
+          <span class="win-meta">What I actually spend time on</span>
+        </div>
+        <div class="win-body focus-grid" id="focus-grid"></div>
+      </article>
+    </section>
+
+    <!-- Workspace 2: Projects -->
+    <section class="workspace" id="projects">
+      <div class="ws-head">
+        <div>
+          <span class="ws-label">Workspace 02</span>
+          <h2 class="ws-title">Projects &amp; Builds</h2>
+        </div>
+        <span class="ws-sub">Public GitHub release, private USB HID suite, and hardware/Linux lab work</span>
+      </div>
+
+      <!-- Featured Software Bento -->
+      <div class="featured-grid" id="featured-grid"></div>
+
+      <!-- Other Projects Filter + Grid -->
+      <div class="sub-head">
+        <h3 class="sub-title">Systems, Hardware &amp; Lab Work</h3>
+        <div class="pill-filters" id="project-filters" role="group" aria-label="Filter projects">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="linux">Linux</button>
+          <button type="button" class="pill" data-filter="hardware">Hardware</button>
+          <button type="button" class="pill" data-filter="networking">Networking</button>
+        </div>
+      </div>
+
+      <div class="projects-grid" id="projects-grid"></div>
+    </section>
+
+    <!-- Workspace 3: Hardware & Rigs -->
+    <section class="workspace" id="rigs">
+      <div class="ws-head">
+        <div>
+          <span class="ws-label">Workspace 03</span>
+          <h2 class="ws-title">Hardware &amp; Rigs</h2>
+        </div>
+        <div class="pill-filters" id="rig-filters" role="group" aria-label="Filter hardware">
+          <button type="button" class="pill active" data-filter="all">All</button>
+          <button type="button" class="pill" data-filter="active">Active</button>
+          <button type="button" class="pill" data-filter="lab">Lab</button>
+          <button type="button" class="pill" data-filter="planned">Planned</button>
+          <button type="button" class="pill" data-filter="retired">Retired</button>
+        </div>
+      </div>
+
+      <div class="win">
+        <div class="win-bar">
+          <span class="win-title">Device Inventory</span>
+          <span class="win-meta" id="rigs-count">Showing all</span>
+        </div>
+        <div class="rigs-list" id="rigs-list"></div>
+      </div>
+    </section>
+
+    <!-- Workspace 4: Skills & Roadmap -->
+    <section class="workspace" id="skills">
+      <div class="ws-head">
+        <div>
+          <span class="ws-label">Workspace 04</span>
+          <h2 class="ws-title">Skills &amp; TKJ Roadmap</h2>
+        </div>
+        <span class="ws-sub">Honest snapshot — networking still growing toward MTCNA in Grade 12</span>
+      </div>
+
+      <div class="split-windows">
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">Skill Levels</span>
+            <div class="mini-filters" id="skill-filters" role="group" aria-label="Filter skills">
+              <button type="button" class="mini-pill active" data-filter="all">All</button>
+              <button type="button" class="mini-pill" data-filter="hardware">Hardware</button>
+              <button type="button" class="mini-pill" data-filter="systems">Systems</button>
+              <button type="button" class="mini-pill" data-filter="networking">Networking</button>
+            </div>
+          </div>
+          <div class="win-body skill-list" id="skill-list"></div>
+        </article>
+
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">School Timeline</span>
+            <span class="win-meta">SMK Kartika XX-1 (Soon SMK PGRI 20 Jakarta or SMK TI Global Bali Denpasar)</span>
+          </div>
+          <div class="win-body">
+            <div class="timeline" id="timeline"></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Workspace 5: Garage & Off the Keyboard -->
+    <section class="workspace" id="garage">
+      <div class="ws-head">
+        <div>
+          <span class="ws-label">Workspace 05</span>
+          <h2 class="ws-title">Off the Keyboard &amp; Garage</h2>
+        </div>
+        <span class="ws-sub">Old carbureted bikes, dream rides, and free-time habits</span>
+      </div>
+
+      <div class="garage-grid" id="garage-grid"></div>
+
+      <div class="split-windows" style="margin-top:16px;">
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">Side Tinkering</span>
+            <span class="win-meta">Android &amp; Audio</span>
+          </div>
+          <div class="win-body prose-body">
+            <p>
+              Outside school labs, I mess with bootloaders, custom ROMs, Magisk, KernelSU, fastboot, and EDL 9008 recovery. On the audio side, it&rsquo;s USB-C DAC dongles, bit-perfect FLAC playback, PEQ tuning, and raw HID protocols.
+            </p>
+            <p>
+              Daily phone is a Samsung Galaxy A54 5G kept lean and paired with my ThinkPad via DeX when I want a simple portable setup.
+            </p>
+          </div>
+        </article>
+
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">Idle Quote</span>
+            <span class="win-meta">Free time</span>
+          </div>
+          <div class="win-body quote-body">
+            <blockquote>
+              <p>&ldquo;It&rsquo;s always DNS&mdash;until it&rsquo;s actually routing.&rdquo;</p>
+              <p>&ldquo;Documentation is a love letter to your future self at 3 AM.&rdquo;</p>
+              <p>&ldquo;Hardware ages; good cabling stays neat.&rdquo;</p>
+              <p>&ldquo;Most &lsquo;unfixable&rsquo; bugs are just one forgotten cable, flag, or trailing slash.&rdquo;</p>
+            </blockquote>
+            <span class="quote-attrib">&mdash; Pul</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Workspace 6: Contact -->
+    <section class="workspace" id="contact">
+      <div class="ws-head">
+        <div>
+          <span class="ws-label">Workspace 06</span>
+          <h2 class="ws-title">Contact</h2>
+        </div>
+        <span class="ws-sub">No fake contact form &mdash; real handles with one-click copy</span>
+      </div>
+
+      <div class="split-windows contact-split">
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">Say Hello</span>
+            <span class="win-meta">Makassar &middot; WITA</span>
+          </div>
+          <div class="win-body prose-body">
+            <p>
+              Want to talk Auralis, USB HID / FiiO JA11 tweaks, Arch Linux, H61 PC builds, MikroTik, or old carbureted Honda/Suzuki bikes?
+            </p>
+            <p>
+              <strong>Telegram</strong> is the fastest place to reach me. Copy any handle on the right or open it directly.
+            </p>
+          </div>
+        </article>
+
+        <article class="win">
+          <div class="win-bar">
+            <span class="win-title">Channels</span>
+            <span class="win-meta">Direct links</span>
+          </div>
+          <div class="contact-list" id="contact-list"></div>
+        </article>
+      </div>
+    </section>
+
+    <footer class="desktop-footer">
+      <span>&copy; <span id="year">2026</span> Pul &middot; Plain HTML, CSS &amp; JS</span>
+      <button type="button" class="footer-btn" id="open-shell-footer">&gt;_ Open shell (`)</button>
+    </footer>
+  </main>
+
+  <!-- Subtle Floating Bottom Dock (Desktop) -->
+  <nav class="floating-dock" aria-label="Quick dock">
+    <a href="#overview" class="dock-item active" data-tip="Overview" aria-label="Overview">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+    </a>
+    <a href="#projects" class="dock-item" data-tip="Projects" aria-label="Projects">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9h18"/><path d="m8 14 2 2 4-4"/></svg>
+    </a>
+    <a href="#rigs" class="dock-item" data-tip="Rigs" aria-label="Hardware and rigs">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg>
+    </a>
+    <a href="#skills" class="dock-item" data-tip="Skills" aria-label="Skills">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5"/><path d="M4 19h16"/><path d="M8 15v-4M13 15V8M18 15v-6"/></svg>
+    </a>
+    <a href="#garage" class="dock-item" data-tip="Garage" aria-label="Garage">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6.5" cy="16.5" r="3"/><circle cx="17.5" cy="16.5" r="3"/><path d="M6.5 16.5 10 9h4l3.5 7.5M9.5 12.5h5"/></svg>
+    </a>
+    <a href="#contact" class="dock-item" data-tip="Contact" aria-label="Contact">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
+    </a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <button type="button" class="dock-item" id="open-shell-dock" data-tip="Shell (`)" aria-label="Open shell">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 8 4 4-4 4"/><path d="M12 16h7"/></svg>
+    </button>
+  </nav>
+
+  <!-- KRunner Launcher + Konsole Shell Modal -->
+  <div class="modal-backdrop" id="modal-backdrop" role="dialog" aria-modal="true" aria-label="Launcher and shell">
+    <div class="modal-win">
+      <div class="modal-bar">
+        <div class="modal-tabs" role="tablist">
+          <button type="button" class="modal-tab active" data-mode="jump" role="tab" aria-selected="true">Quick Jump</button>
+          <button type="button" class="modal-tab" data-mode="shell" role="tab" aria-selected="false">Konsole</button>
+        </div>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">Esc</button>
+      </div>
+
+      <!-- Quick Jump (KRunner style) -->
+      <div class="modal-pane" id="pane-jump">
+        <input type="text" class="krunner-input" id="krunner-input" placeholder="Search sections, projects, rigs, or actions..." autocomplete="off" spellcheck="false">
+        <div class="krunner-results" id="krunner-results"></div>
+      </div>
+
+      <!-- Konsole Shell -->
+      <div class="modal-pane hidden" id="pane-shell">
+        <div class="shell-output" id="shell-output"></div>
+        <form class="shell-input-row" id="shell-form" autocomplete="off">
+          <label for="shell-input" class="shell-prompt">pul@thinkpad:~$</label>
+          <input type="text" id="shell-input" class="shell-input" spellcheck="false" placeholder="help">
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
